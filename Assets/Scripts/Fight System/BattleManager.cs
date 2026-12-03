@@ -15,6 +15,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private Vector3 playerBStartPos;
 
     public event Action OnFightStart;
+    public event Action<string> OnWinnerText;
 
     public FightArena CurrentState { get; private set; } = FightArena.Waiting;
 
@@ -50,22 +51,23 @@ public class BattleManager : MonoBehaviour
     {
         if (CurrentState != FightArena.Fight) return;
 
-        CurrentState = FightArena.Finished;
         FinishFight("Plaeyr B");
+        CurrentState = FightArena.Finished;
     }
 
     private void HandlePlayerBDeath() 
     {
         if (CurrentState != FightArena.Fight) return;
 
-            CurrentState = FightArena.Finished;
-            FinishFight("Plaeyr A");
+        FinishFight("Plaeyr A");
+        CurrentState = FightArena.Finished;
+            
     }
 
     private void FinishFight(string name) 
     {
         if (CurrentState == FightArena.Finished) return;
 
-        Debug.Log("Zwyciêsc¹ Pojedynku zostaje" + name);
+        OnWinnerText?.Invoke(name);
     }
 }
