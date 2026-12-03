@@ -28,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
     private PlayerDeath death;
     private Rigidbody2D body;
     private PushBack back;
+    private PlayerRespawn respawn;
 
     private Vector2 moveInput;
     private Vector2 dashDirection;
@@ -38,6 +39,11 @@ public class PlayerMovement : MonoBehaviour
     private bool canDash = true;
     private bool deathState = false;
     private bool moveLock;
+<<<<<<< Updated upstream
+=======
+    private bool lockMove = true;
+    private bool respawnLoock;
+>>>>>>> Stashed changes
 
     private void OnEnable()
     {
@@ -45,7 +51,12 @@ public class PlayerMovement : MonoBehaviour
         moveAction.action.canceled += MoveCanceled;
 
         death.OnPlayerDeath += DeathState;
+<<<<<<< Updated upstream
         back.OnPushBack += CantMove;
+=======
+        back.OnPushBack += CanMove;
+        respawn.OnRespawnMoveLock += CanMove;
+>>>>>>> Stashed changes
     }
 
     private void OnDisable()
@@ -54,13 +65,19 @@ public class PlayerMovement : MonoBehaviour
         moveAction.action.canceled -= MoveCanceled;
 
         death.OnPlayerDeath -= DeathState;
+<<<<<<< Updated upstream
         back.OnPushBack -= CantMove;
+=======
+        back.OnPushBack -= CanMove;
+        respawn.OnRespawnMoveLock -= CanMove;
+>>>>>>> Stashed changes
     }
     void Awake()
     {
         death = GetComponent<PlayerDeath>();
         body = GetComponent<Rigidbody2D>();
         back = GetComponent<PushBack>();
+        respawn = GetComponent<PlayerRespawn>();
     }
 
     void Update()
