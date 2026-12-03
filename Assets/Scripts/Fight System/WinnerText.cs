@@ -22,6 +22,7 @@ public class WinnerText : MonoBehaviour
 
     private void HandleWinnerText(string name) 
     {
+        winText.text = "Zwyciê¿sc¹ Pojedynku zostaje " + name;
         winText.gameObject.SetActive(true);
     }
 }

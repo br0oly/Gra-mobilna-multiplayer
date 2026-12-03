@@ -977,6 +977,10 @@ PrefabInstance:
       propertyPath: damage
       value: 
       objectReference: {fileID: 8353528214944162090}
+    - target: {fileID: 1021441426209070401, guid: 9bd6015fd47db44419dd5e85a6b09c20, type: 3}
+      propertyPath: damageCooldown
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5254542015719322962, guid: 9bd6015fd47db44419dd5e85a6b09c20, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.68
@@ -1025,6 +1029,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player A
       objectReference: {fileID: 0}
+    - target: {fileID: 7061025702581160622, guid: 9bd6015fd47db44419dd5e85a6b09c20, type: 3}
+      propertyPath: manager
+      value: 
+      objectReference: {fileID: 413815329}
     - target: {fileID: 7061025702581160622, guid: 9bd6015fd47db44419dd5e85a6b09c20, type: 3}
       propertyPath: enemyLayer.m_Bits
       value: 256
@@ -1443,7 +1451,7 @@ Transform:
   m_GameObject: {fileID: 1083683614}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.71, y: 1.12, z: -20}
+  m_LocalPosition: {x: -5.68, y: 0.88, z: -20}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2509,7 +2517,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Zwyci\u0119\u017Csc\u0105 Pojedynku zostaje "
+  m_text: "Zwyci\u0119\u017Csc\u0105 Pojedynku zostaje"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2575,7 +2583,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -285.79004, y: 0, z: -501.14282, w: -34.063843}
+  m_margin: {x: -285.79004, y: 0, z: -1027.7947, w: -34.063843}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2764,8 +2772,12 @@ PrefabInstance:
       objectReference: {fileID: 255324550}
     - target: {fileID: 7067054116293764401, guid: bc27eb5f0f04183419e27a3d75502a24, type: 3}
       propertyPath: damageCooldown
-      value: 2.5
+      value: 1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8799154180382370833, guid: bc27eb5f0f04183419e27a3d75502a24, type: 3}
+      propertyPath: manager
+      value: 
+      objectReference: {fileID: 413815329}
     - target: {fileID: 8799154180382370833, guid: bc27eb5f0f04183419e27a3d75502a24, type: 3}
       propertyPath: enemyLayer.m_Bits
       value: 128

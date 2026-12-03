@@ -50,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
         startBattle.OnFightStart += UnLockMove;
         death.OnPlayerDeath += DeathState;
         back.OnPushBack += CanMove;
+        startBattle.OnFightFinish += FinishFight;
     }
 
     private void OnDisable()
@@ -60,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
         startBattle.OnFightStart -= UnLockMove;
         death.OnPlayerDeath -= DeathState;
         back.OnPushBack -= CanMove;
+        startBattle.OnFightFinish -= FinishFight;
     }
     void Awake()
     {
@@ -160,6 +162,13 @@ public class PlayerMovement : MonoBehaviour
     private void UnLockMove() 
     {
         lockMove = false;
+    }
+
+    private void FinishFight() 
+    {
+        if (deathState) return;
+
+        lockMove = true;
     }
     IEnumerator MoveLocked() 
     {

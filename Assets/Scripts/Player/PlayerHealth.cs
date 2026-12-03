@@ -53,4 +53,9 @@ public class PlayerHealth : MonoBehaviour
     {
         OnPlayerDie?.Invoke();
     }
+
+    private void ResetHealth() 
+    {
+        currentHealth = maxHealth;
+    }
 }

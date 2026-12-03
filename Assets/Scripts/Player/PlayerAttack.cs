@@ -14,16 +14,19 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private LayerMask enemyLayer;
 
     [Header("Attack Lock")]
-    [SerializeField] private float attackLock = 2f;
+    [SerializeField] private float attackLockDuration = 2f;
 
     [Header("Damge")]
     [SerializeField] private int attackDamage = 25;
+
+    [SerializeField] private BattleManager manager;
 
     private PlayerHealth health;
     private PlayerDeath death;
 
     private bool isLive;
     private bool isLockActive = false;
+    private bool attackLock = true;
 
     public event Action<int> OnAttackHit;
     private void Awake()
@@ -34,18 +37,22 @@ public class PlayerAttack : MonoBehaviour
     private void OnEnable()
     {
         health.OnPlayerLiving += IsPlayerLive;
+        manager.OnFightStart += BattleStart;
         death.OnPlayerDeath += DeathState;
+        manager.OnFightFinish += FinishFight;
     }
 
     private void OnDisable()
     {
         health.OnPlayerLiving -= IsPlayerLive;
+        manager.OnFightStart -= BattleStart;
         death.OnPlayerDeath -= DeathState;
+        manager.OnFightFinish -= FinishFight;
     }
 
     private void Update()
     {
-        if (!isLive) return;
+        if (!isLive || attackLock) return;
 
         if (attackAction.action.WasPressedThisFrame() && !isLockActive) 
         {
@@ -58,13 +65,11 @@ public class PlayerAttack : MonoBehaviour
     {
         if (CheckIsPlayerAttackInRange())
         {
-            Debug.Log("trafi³em");
             OnAttackHit?.Invoke(attackDamage);
             StartCoroutine(AttackCooldown());
         }
         else
         {
-            Debug.Log("chybi³em");
             StartCoroutine(AttackCooldown());
         }
     }
@@ -92,7 +97,7 @@ public class PlayerAttack : MonoBehaviour
     }
     IEnumerator AttackCooldown() 
     {
-        yield return new WaitForSecondsRealtime(attackLock);
+        yield return new WaitForSecondsRealtime(attackLockDuration);
 
         isLockActive = false;
     }
@@ -103,5 +108,15 @@ public class PlayerAttack : MonoBehaviour
     private void DeathState()
     {
         isLive = false;
+    }
+
+    private void BattleStart() 
+    {
+        attackLock = false;
+    }
+
+    private void FinishFight() 
+    {
+        attackLock = true;
     }
 }

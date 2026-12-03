@@ -15,6 +15,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private Vector3 playerBStartPos;
 
     public event Action OnFightStart;
+    public event Action OnFightFinish;
     public event Action<string> OnWinnerText;
 
     public FightArena CurrentState { get; private set; } = FightArena.Waiting;
@@ -34,7 +35,6 @@ public class BattleManager : MonoBehaviour
 
     private void Start()
     {
-        OnFightStart?.Invoke();
         StartFight();
     }
     private void OnDisable()
@@ -46,11 +46,13 @@ public class BattleManager : MonoBehaviour
     private void StartFight() 
     {
         CurrentState = FightArena.Fight;
+        OnFightStart?.Invoke();
     }
     private void HandlePlayerADeath() 
     {
         if (CurrentState != FightArena.Fight) return;
 
+        OnFightFinish?.Invoke();
         FinishFight("Plaeyr B");
         CurrentState = FightArena.Finished;
     }
@@ -59,6 +61,7 @@ public class BattleManager : MonoBehaviour
     {
         if (CurrentState != FightArena.Fight) return;
 
+        OnFightFinish?.Invoke();
         FinishFight("Plaeyr A");
         CurrentState = FightArena.Finished;
             
