@@ -314,6 +314,7 @@ GameObject:
   - component: {fileID: 7332187237959139508}
   - component: {fileID: 1021441426209070401}
   - component: {fileID: 6118555208771498754}
+  - component: {fileID: 3286073700042854138}
   m_Layer: 7
   m_Name: Player A
   m_TagString: Player
@@ -492,18 +493,19 @@ MonoBehaviour:
   moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   dashAction: {fileID: 4002987456699771532, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  moveSpeed: 0
-  jumpForce: 0
-  dashForce: 0
+  moveSpeed: 5
+  jumpForce: 12
+  dashForce: 12
   dashDuration: 2
   jumpLockDuration: 4
   dashLockDuration: 2
-  moveLockDuration: 0
+  moveLockDuration: 2
   groundCheck: {fileID: 5274845071620313442}
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
   groundCheckRadius: 0.2
+  startBattle: {fileID: 0}
 --- !u!114 &7061025702581160622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,11 +524,9 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  attackLock: 2
+  attackLockDuration: 2
   attackDamage: 20
+  manager: {fileID: 0}
 --- !u!114 &7332187237959139508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -554,7 +554,6 @@ MonoBehaviour:
   armor: 5
   damageCooldown: 3
   damage: {fileID: 0}
-  enemy: {fileID: 0}
 --- !u!114 &6118555208771498754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -567,4 +566,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdbbfb1e4e2d9eb40afeefce4a125437, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PushBack
-  backForce: 10
+  backForce: 4
+--- !u!114 &3286073700042854138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6140212525549899414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbe99d8328f69cc48a0b4434898c710c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
+  maxRespawns: 1
+  respawnDuration: 2
+  respawnPoint: {fileID: 0}

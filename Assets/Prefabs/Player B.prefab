@@ -205,6 +205,7 @@ GameObject:
   - component: {fileID: 7098297228234724231}
   - component: {fileID: 7067054116293764401}
   - component: {fileID: 5866564386915321531}
+  - component: {fileID: 538100381387532460}
   m_Layer: 8
   m_Name: Player B
   m_TagString: Player
@@ -384,8 +385,8 @@ MonoBehaviour:
   jumpAction: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   dashAction: {fileID: 4002987456699771532, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   moveSpeed: 5
-  jumpForce: 20
-  dashForce: 12
+  jumpForce: 12
+  dashForce: 15
   dashDuration: 2
   jumpLockDuration: 4
   dashLockDuration: 2
@@ -395,6 +396,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   groundCheckRadius: 0.2
+  startBattle: {fileID: 0}
 --- !u!114 &8799154180382370833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,11 +415,9 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 128
-  attackLock: 2
+  attackLockDuration: 2
   attackDamage: 25
+  manager: {fileID: 0}
 --- !u!114 &7098297228234724231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -443,9 +443,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageReceived
   armor: 5
-  damageCooldown: 3
+  damageCooldown: 2.5
   damage: {fileID: 0}
-  enemy: {fileID: 0}
 --- !u!114 &5866564386915321531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458,7 +457,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdbbfb1e4e2d9eb40afeefce4a125437, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PushBack
-  backForce: 10
+  backForce: 4
+--- !u!114 &538100381387532460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2496420709218587597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbe99d8328f69cc48a0b4434898c710c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
+  maxRespawns: 2
+  respawnDuration: 2
+  respawnPoint: {fileID: 0}
 --- !u!1 &6432506935646374581
 GameObject:
   m_ObjectHideFlags: 0

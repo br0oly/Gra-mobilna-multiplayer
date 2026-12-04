@@ -12,8 +12,8 @@ public class DamageReceived : MonoBehaviour
     private bool isAttackHit = false;
     private int finalDamage;
     private int fatalDamage = 100;
+    private PlayerHealth health;
 
-    public event Action<int> OnDamageReceived;
     public event Action OnHitBack;
     private void OnEnable()
     {
@@ -25,13 +25,17 @@ public class DamageReceived : MonoBehaviour
         damage.OnAttackHit -= HandleDamageReceived;
     }
 
+    private void Awake()
+    {
+        health = GetComponent<PlayerHealth>();
+    }
     private void HandleDamageReceived(int amount)
     {
         OnHitBack?.Invoke();
         if (!isAttackHit)
         {
             finalDamage = Mathf.Max(1, amount - armor);
-            OnDamageReceived?.Invoke(finalDamage);
+            health.TakeDamage(finalDamage);
 
             isAttackHit = true;
             StartCoroutine(StartDamageCooldown());
@@ -42,7 +46,7 @@ public class DamageReceived : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Damage")) 
         {
-            OnDamageReceived(fatalDamage);
+            health.TakeDamage(fatalDamage);
         }
     }
 

@@ -5,9 +5,11 @@ public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField] private int maxHealth;
-    [SerializeField] private int currentHealth;
+    private int currentHealth;
+    private int oldHealth;
 
     private bool realDeath = false;
+    private bool isDeath = false;
 
     private DamageReceived damage;
     private PlayerRespawn respawn;
@@ -23,18 +25,21 @@ public class PlayerHealth : MonoBehaviour
 
     private void OnEnable()
     {
-        damage.OnDamageReceived += TakeDamage;
         respawn.OnRespawn += HandleRespawnPlayer;
         respawn.OnOutRespawn += OutRespawn;
     }
 
     private void OnDisable()
     {
-        damage.OnDamageReceived -= TakeDamage;
+        respawn.OnRespawn -= HandleRespawnPlayer;
+        respawn.OnOutRespawn -= OutRespawn;
     }
     private void Awake()
     {
         damage = GetComponent<DamageReceived>();
+        respawn = GetComponent<PlayerRespawn>();
+
+        maxHealth = Math.Max(1, maxHealth);
         currentHealth = maxHealth;
     }
     private void Start()
@@ -43,15 +48,20 @@ public class PlayerHealth : MonoBehaviour
         OnPlayerLiving?.Invoke();
     }
 
-    private void TakeDamage(int amount)
+    public void TakeDamage(int amount)
     {
-        if (currentHealth <= 0) return;
+        if (currentHealth <= 0 || amount <= 0 || isDeath) return;
+
+        oldHealth = currentHealth;
 
         currentHealth = Math.Max(0, currentHealth - amount);
+
+        if (currentHealth == oldHealth) return;
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth == 0)
         {
+            isDeath = true;
             if (realDeath) 
             {
                 realDeath = false;
@@ -65,7 +75,10 @@ public class PlayerHealth : MonoBehaviour
     private void HandleRespawnPlayer() 
     {
         currentHealth = maxHealth;
+        isDeath = false;
+
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnPlayerLiving?.Invoke();
     }
 
     private void OutRespawn() 
@@ -76,5 +89,4 @@ public class PlayerHealth : MonoBehaviour
     {
         OnPlayerDie?.Invoke();
     }
-
 }
