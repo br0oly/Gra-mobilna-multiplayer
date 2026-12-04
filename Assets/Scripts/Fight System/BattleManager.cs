@@ -1,20 +1,22 @@
-using UnityEngine;
 using System;
+using UnityEngine;
 
-
+public enum FightArena 
+{
+    Waiting,
+    Fight,
+    Finished
+}
 public class BattleManager : MonoBehaviour
 {
-<<<<<<< Updated upstream
-    
-}
-=======
-    [SerializeField] private PlayerDeath playerA;
-    [SerializeField] private PlayerDeath playerB;
-
+    [SerializeField] private PlayerHealth playerA;
+    [SerializeField] private PlayerHealth playerB;
     [SerializeField] private Vector3 playerAStartPos;
     [SerializeField] private Vector3 playerBStartPos;
 
     public event Action OnFightStart;
+    public event Action OnFightFinish;
+    public event Action<string> OnWinnerText;
 
     public FightArena CurrentState { get; private set; } = FightArena.Waiting;
 
@@ -27,46 +29,48 @@ public class BattleManager : MonoBehaviour
     }
     private void OnEnable()
     {
-        playerA.OnPlayerDeath += HandlePlayerADeath;
-        playerB.OnPlayerDeath += HandlePlayerBDeath;
+        playerA.OnPlayerDie += HandlePlayerADeath;
+        playerB.OnPlayerDie += HandlePlayerBDeath;
     }
 
     private void Start()
     {
-        OnFightStart?.Invoke();
         StartFight();
     }
     private void OnDisable()
     {
-        playerA.OnPlayerDeath -= HandlePlayerADeath;
-        playerB.OnPlayerDeath -= HandlePlayerBDeath;
+        playerA.OnPlayerDie -= HandlePlayerADeath;
+        playerB.OnPlayerDie -= HandlePlayerBDeath;
     }
 
     private void StartFight() 
     {
         CurrentState = FightArena.Fight;
+        OnFightStart?.Invoke();
     }
     private void HandlePlayerADeath() 
     {
         if (CurrentState != FightArena.Fight) return;
 
-        CurrentState = FightArena.Finished;
+        OnFightFinish?.Invoke();
         FinishFight("Plaeyr B");
+        CurrentState = FightArena.Finished;
     }
 
     private void HandlePlayerBDeath() 
     {
         if (CurrentState != FightArena.Fight) return;
 
-        CurrentState = FightArena.Finished;
+        OnFightFinish?.Invoke();
         FinishFight("Plaeyr A");
+        CurrentState = FightArena.Finished;
+            
     }
 
     private void FinishFight(string name) 
     {
         if (CurrentState == FightArena.Finished) return;
 
-        Debug.Log("Zwyciêsc¹ Pojedynku zostaje" + name);
+        OnWinnerText?.Invoke(name);
     }
 }
->>>>>>> Stashed changes
