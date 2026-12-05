@@ -314,7 +314,6 @@ GameObject:
   - component: {fileID: 7332187237959139508}
   - component: {fileID: 1021441426209070401}
   - component: {fileID: 6118555208771498754}
-  - component: {fileID: 3286073700042854138}
   m_Layer: 7
   m_Name: Player A
   m_TagString: Player
@@ -477,7 +476,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
-  currentHealth: 0
 --- !u!114 &944377020685413835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -567,18 +565,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PushBack
   backForce: 4
---- !u!114 &3286073700042854138
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6140212525549899414}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbe99d8328f69cc48a0b4434898c710c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
-  maxRespawns: 1
-  respawnDuration: 2
-  respawnPoint: {fileID: 0}

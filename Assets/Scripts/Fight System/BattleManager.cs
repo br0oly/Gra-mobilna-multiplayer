@@ -5,7 +5,8 @@ public enum FightArena
 {
     Waiting,
     Fight,
-    Finished
+    RoundFinished,
+    MatchFinished
 }
 public class BattleManager : MonoBehaviour
 {
@@ -13,9 +14,14 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private PlayerHealth playerB;
     [SerializeField] private Vector3 playerAStartPos;
     [SerializeField] private Vector3 playerBStartPos;
+    [SerializeField] private int playerAWins;
+    [SerializeField] private int playerBWins;
+
+    private int winsToFinish = 3;
 
     public event Action OnFightStart;
     public event Action OnFightFinish;
+    public event Action OnResetFight;
     public event Action<string> OnWinnerText;
 
     public FightArena CurrentState { get; private set; } = FightArena.Waiting;
@@ -43,6 +49,13 @@ public class BattleManager : MonoBehaviour
         playerB.OnPlayerDie -= HandlePlayerBDeath;
     }
 
+    private void Update()
+    {
+        if (CurrentState == FightArena.RoundFinished)
+        {
+            ResetRound();
+        }
+    }
     private void StartFight() 
     {
         CurrentState = FightArena.Fight;
@@ -52,25 +65,62 @@ public class BattleManager : MonoBehaviour
     {
         if (CurrentState != FightArena.Fight) return;
 
+        playerBWins = playerBWins + 1;
         OnFightFinish?.Invoke();
-        FinishFight("Plaeyr B");
-        CurrentState = FightArena.Finished;
+        CurrentState = FightArena.RoundFinished;
+
+        FinishFight();
+
     }
 
     private void HandlePlayerBDeath() 
     {
         if (CurrentState != FightArena.Fight) return;
 
+        playerAWins = playerAWins + 1;
         OnFightFinish?.Invoke();
-        FinishFight("Plaeyr A");
-        CurrentState = FightArena.Finished;
-            
+        CurrentState = FightArena.RoundFinished;
+
+        FinishFight();
     }
 
-    private void FinishFight(string name) 
+    private void ResetRound()
     {
-        if (CurrentState == FightArena.Finished) return;
+        if (CurrentState != FightArena.RoundFinished) return;
 
-        OnWinnerText?.Invoke(name);
+        playerA.transform.position = playerAStartPos;
+        playerB.transform.position = playerBStartPos;
+
+        playerA.ResetHealth();
+        playerB.ResetHealth();
+
+        CurrentState = FightArena.Waiting;
+        OnResetFight?.Invoke();
+
+        StartFight();
+    }
+
+   
+    private void FinishFight()
+    {
+        if (playerAWins >= winsToFinish)
+        {
+            CurrentState = FightArena.MatchFinished;
+            FinishTextFight("Player A");
+        }
+        else if (playerBWins >= winsToFinish)
+        {
+            CurrentState = FightArena.MatchFinished;
+            FinishTextFight("Player B");
+        }
+        else
+        {
+            CurrentState = FightArena.RoundFinished;
+        }
+    }
+    private void FinishTextFight(string name)
+    { 
+            OnWinnerText?.Invoke(name);
+            return;
     }
 }

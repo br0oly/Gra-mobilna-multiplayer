@@ -17,7 +17,7 @@ public class WinnerText : MonoBehaviour
 
     private void OnDisable()
     {
-        manager.OnWinnerText += HandleWinnerText;
+        manager.OnWinnerText -= HandleWinnerText;
     }
 
     private void HandleWinnerText(string name) 
