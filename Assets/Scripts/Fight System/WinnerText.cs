@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class WinnerText : MonoBehaviour
 {
-    [SerializeField] private BattleManager manager;
+    [SerializeField] private BattleManager battle;
     [SerializeField] private TextMeshProUGUI winText;
 
     private void Awake()
@@ -12,12 +12,12 @@ public class WinnerText : MonoBehaviour
     }
     private void OnEnable()
     {
-        manager.OnWinnerText += HandleWinnerText;
+        battle.OnWinnerText += HandleWinnerText;
     }
 
     private void OnDisable()
     {
-        manager.OnWinnerText -= HandleWinnerText;
+        battle.OnWinnerText -= HandleWinnerText;
     }
 
     private void HandleWinnerText(string name) 

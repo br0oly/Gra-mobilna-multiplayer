@@ -14,6 +14,7 @@ public class DamageReceived : MonoBehaviour
     private PlayerHealth health;
 
     public event Action OnHitBack;
+    public event Action OnDamageSound;
     private void OnEnable()
     {
         damage.OnAttackHit += HandleDamageReceived;
@@ -31,6 +32,7 @@ public class DamageReceived : MonoBehaviour
     private void HandleDamageReceived(int amount)
     {
         OnHitBack?.Invoke();
+        OnDamageSound?.Invoke();
         if (!isAttackHit)
         {
             finalDamage = Mathf.Max(1, amount - armor);

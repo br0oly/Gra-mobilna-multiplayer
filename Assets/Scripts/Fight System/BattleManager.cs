@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public enum FightArena 
@@ -18,11 +19,14 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private int playerBWins;
 
     private int winsToFinish = 3;
+    private float resetDuration = 3f;
 
     public event Action OnFightStart;
     public event Action OnFightFinish;
     public event Action OnResetFight;
     public event Action<string> OnWinnerText;
+    public event Action OnEndLoad;
+    public event Action OnWinnerSound;
 
     public FightArena CurrentState { get; private set; } = FightArena.Waiting;
 
@@ -55,6 +59,11 @@ public class BattleManager : MonoBehaviour
         {
             ResetRound();
         }
+
+        if (CurrentState == FightArena.MatchFinished) 
+        {
+            StartCoroutine(LoadEndMenu());
+        }
     }
     private void StartFight() 
     {
@@ -67,10 +76,16 @@ public class BattleManager : MonoBehaviour
 
         playerBWins = playerBWins + 1;
         OnFightFinish?.Invoke();
-        CurrentState = FightArena.RoundFinished;
 
-        FinishFight();
-
+        if (playerBWins >= winsToFinish)
+        {
+            CurrentState = FightArena.MatchFinished;
+            FinishFight("Player B");
+        }
+        else
+        {
+            CurrentState = FightArena.RoundFinished;
+        }
     }
 
     private void HandlePlayerBDeath() 
@@ -79,9 +94,16 @@ public class BattleManager : MonoBehaviour
 
         playerAWins = playerAWins + 1;
         OnFightFinish?.Invoke();
-        CurrentState = FightArena.RoundFinished;
 
-        FinishFight();
+        if (playerAWins >= winsToFinish)
+        {
+            CurrentState = FightArena.MatchFinished;
+            FinishFight("Player A");
+        }
+        else
+        {
+            CurrentState = FightArena.RoundFinished;
+        }
     }
 
     private void ResetRound()
@@ -97,30 +119,25 @@ public class BattleManager : MonoBehaviour
         CurrentState = FightArena.Waiting;
         OnResetFight?.Invoke();
 
+        StartCoroutine(RoundResetDuration());
+    }
+    private void FinishFight(string name)
+    {
+        OnWinnerText?.Invoke(name);
+        OnWinnerSound?.Invoke();
+    }
+
+    IEnumerator RoundResetDuration() 
+    {
+        yield return new WaitForSecondsRealtime(resetDuration);
+
         StartFight();
     }
 
-   
-    private void FinishFight()
+    IEnumerator LoadEndMenu() 
     {
-        if (playerAWins >= winsToFinish)
-        {
-            CurrentState = FightArena.MatchFinished;
-            FinishTextFight("Player A");
-        }
-        else if (playerBWins >= winsToFinish)
-        {
-            CurrentState = FightArena.MatchFinished;
-            FinishTextFight("Player B");
-        }
-        else
-        {
-            CurrentState = FightArena.RoundFinished;
-        }
-    }
-    private void FinishTextFight(string name)
-    { 
-            OnWinnerText?.Invoke(name);
-            return;
+        yield return new WaitForSecondsRealtime(5f);
+
+        OnEndLoad?.Invoke();
     }
 }
